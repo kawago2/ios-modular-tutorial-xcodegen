@@ -1,0 +1,39 @@
+name: ProductDetail
+
+options:
+  bundleIdPrefix: com.example
+
+projectReferences:
+  Shared:
+    path: ../Shared/Shared.xcodeproj
+
+targets:
+  ProductDetail:
+    type: framework
+    platform: iOS
+    deploymentTarget: "14.0"
+    sources:
+      - ProductDetail
+    dependencies:
+      - target: Shared/Shared
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.ProductDetail
+
+  ProductDetailSample:
+    type: application
+    platform: iOS
+    deploymentTarget: "14.0"
+    sources:
+      - ProductDetailSample
+    dependencies:
+      - target: ProductDetail
+        embed: true
+      - target: Shared/Shared
+        embed: true
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.ProductDetailSample
+        INFOPLIST_KEY_UILaunchStoryboardName: LaunchScreen

@@ -1,0 +1,33 @@
+name: MyAwesomeApp
+
+options:
+  bundleIdPrefix: com.example
+
+projectReferences:
+  Catalog:
+    path: Catalog/Catalog.xcodeproj
+  ProductDetail:
+    path: ProductDetail/ProductDetail.xcodeproj
+  Shared:
+    path: Shared/Shared.xcodeproj
+
+targets:
+  MyAwesomeApp:
+    type: application
+    platform: iOS
+    deploymentTarget: "14.0"
+    sources:
+      - MyAwesomeApp
+    dependencies:
+      - target: Catalog/Catalog
+        embed: true
+      - target: ProductDetail/ProductDetail
+        embed: true
+      - target: Shared/Shared
+        embed: true
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.MyAwesomeApp
+        INFOPLIST_KEY_CFBundleDisplayName: MyAwesomeApp
+        INFOPLIST_KEY_UILaunchStoryboardName: LaunchScreen

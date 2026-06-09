@@ -1,0 +1,16 @@
+name: Catalog
+options:
+  bundleIdPrefix: com.example
+targets:
+  Catalog:
+    type: framework
+    platform: iOS
+    deploymentTarget: "14.0"
+    sources: [Catalog]
+    dependencies:
+      - framework: Shared.framework
+        implicit: true
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.Catalog

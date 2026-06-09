@@ -1,0 +1,13 @@
+name: Shared
+options:
+  bundleIdPrefix: com.example
+targets:
+  Shared:
+    type: framework
+    platform: iOS
+    deploymentTarget: "14.0"
+    sources: [Shared]
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.Shared
